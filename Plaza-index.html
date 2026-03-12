@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spirit Plaza — Public Space Pilot Data Collection Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --detroit-blue:  #1B3A5C;
+    --detroit-teal:  #1A8A7A;
+    --pre:           #4CAF50;
+    --post:          #2196F3;
+    --gold:          #E8A020;
+    --ink:           #111827;
+    --mid:           #4B5563;
+    --light:         #F3F4F0;
+    --white:         #FAFAF8;
+    --rule:          rgba(27,58,92,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--detroit-blue);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 5rem 4rem;
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    bottom: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .cover-eyebrow {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--detroit-teal);
+    margin-bottom: 1.5rem;
+  }
+  .cover-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    line-height: 0.9;
+    color: #fff;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .cover-title span { color: var(--detroit-teal); }
+  .cover-subtitle {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 3rem;
+    line-height: 1.5;
+  }
+  .cover-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .cover-meta-item {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.05em;
+  }
+  .cover-meta-item strong { color: rgba(255,255,255,0.8); font-weight: 500; }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    align-self: center;
+  }
+  .cover-stat {
+    background: var(--detroit-blue);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .cover-stat:hover { background: rgba(255,255,255,0.04); }
+  .cover-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--detroit-teal);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .cover-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+  .cover-bar {
+    height: 3px;
+    background: linear-gradient(to right, var(--detroit-teal), rgba(26,138,122,0));
+    margin-top: 4rem;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0; z-index: 100;
+    background: var(--detroit-blue);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  nav a {
+    padding: 1rem 1.8rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: #fff; background: rgba(255,255,255,0.04); border-bottom-color: var(--detroit-teal); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5rem; }
+  section:nth-child(even) { background: var(--light); }
+
+  .section-tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--detroit-teal);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-tag::after {
+    content: '';
+    height: 1px;
+    width: 48px;
+    background: var(--detroit-teal);
+    opacity: 0.4;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--detroit-blue);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 2rem;
+  }
+  .section-body {
+    font-size: 1rem;
+    color: var(--mid);
+    max-width: 680px;
+    line-height: 1.85;
+  }
+  .section-body p + p { margin-top: 1.2rem; }
+
+  /* ── WHY CLOSE THE ROAD ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .why-card {
+    background: var(--detroit-blue);
+    padding: 2.5rem;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    position: relative;
+  }
+  .why-card::before {
+    content: attr(data-num);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: rgba(26,138,122,0.15);
+    position: absolute;
+    top: 0.5rem; right: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .why-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--detroit-teal);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+  }
+
+  /* ── DATA OVERVIEW ── */
+  .data-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--rule);
+    margin: 3rem 0;
+  }
+  .data-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  section:nth-child(even) .data-card { background: var(--light); }
+  .data-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--detroit-blue);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .data-card-num.teal { color: var(--detroit-teal); }
+  .data-card-num.gold { color: var(--gold); }
+  .data-card-label {
+    font-size: 0.78rem;
+    color: var(--mid);
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+
+  /* ── CHARTS ── */
+  .chart-section {
+    margin: 3rem 0;
+  }
+  .chart-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.85rem;
+    color: var(--detroit-blue);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.02em;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+  .bar-chart { display: flex; flex-direction: column; gap: 0.7rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.8rem; }
+  .bar-label {
+    font-size: 0.72rem;
+    color: var(--mid);
+    min-width: 140px;
+    text-align: right;
+    line-height: 1.3;
+  }
+  .bar-track {
+    flex: 1;
+    height: 10px;
+    background: rgba(27,58,92,0.08);
+    border-radius: 1px;
+    position: relative;
+    overflow: visible;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 1px;
+    position: relative;
+    transition: width 1s ease;
+  }
+  .bar-fill.pre  { background: var(--pre); }
+  .bar-fill.post { background: var(--post); }
+  .bar-val {
+    position: absolute;
+    right: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--mid);
+    white-space: nowrap;
+  }
+  .bar-pair { display: flex; flex-direction: column; gap: 3px; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    align-items: center;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--mid);
+    font-weight: 500;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+
+  /* Donut */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 1rem;
+  }
+  .donut-svg { flex-shrink: 0; }
+  .donut-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .donut-label-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .donut-label-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .donut-label-text { font-size: 0.8rem; color: var(--mid); }
+  .donut-label-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-left: auto;
+    padding-left: 1rem;
+  }
+
+  /* Pedestrian count */
+  .ped-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    height: 160px;
+    margin-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ped-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    flex: 1;
+  }
+  .ped-bar {
+    width: 100%;
+    border-radius: 2px 2px 0 0;
+    position: relative;
+    transition: height 1s ease;
+  }
+  .ped-bar span {
+    position: absolute;
+    top: -1.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .ped-bar-label { font-size: 0.7rem; color: var(--mid); text-align: center; }
+
+  /* Time of day grid */
+  .timeofday-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--rule);
+    margin-top: 3rem;
+  }
+  .tod-card {
+    background: var(--white);
+    padding: 2rem;
+  }
+  section:nth-child(even) .tod-card { background: var(--light); }
+  .tod-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--detroit-blue);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+  .tod-time {
+    font-size: 0.72rem;
+    color: var(--detroit-teal);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.2rem;
+  }
+  .tod-range {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .tod-stat { text-align: center; }
+  .tod-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--detroit-blue);
+    line-height: 1;
+  }
+  .tod-stat-label { font-size: 0.65rem; color: var(--mid); letter-spacing: 0.05em; }
+  .tod-insight {
+    font-size: 0.78rem;
+    color: var(--mid);
+    font-style: italic;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.8rem;
+    line-height: 1.6;
+  }
+
+  /* ── FINDINGS ── */
+  .findings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--rule);
+    margin-top: 3rem;
+  }
+  .finding-card {
+    background: var(--white);
+    padding: 2.5rem;
+  }
+  section:nth-child(even) .finding-card { background: var(--light); }
+  .finding-card.dark {
+    background: var(--detroit-blue);
+  }
+  .finding-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(27,58,92,0.08);
+    line-height: 0.9;
+    margin-bottom: -1rem;
+  }
+  .finding-card.dark .finding-num { color: rgba(255,255,255,0.06); }
+  .finding-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--detroit-blue);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+  .finding-card.dark .finding-title { color: var(--detroit-teal); }
+  .finding-text {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+  .finding-card.dark .finding-text { color: rgba(255,255,255,0.6); }
+
+  /* ── PERMANENCE CALLOUT ── */
+  .permanence {
+    background: var(--detroit-blue);
+    padding: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .perm-left { }
+  .perm-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 15vw, 12rem);
+    color: var(--detroit-teal);
+    line-height: 0.9;
+    display: block;
+  }
+  .perm-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+  }
+  .perm-right { }
+  .perm-question {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.9);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .perm-mini-bars { display: flex; flex-direction: column; gap: 0.8rem; }
+  .perm-bar-row { display: flex; align-items: center; gap: 1rem; }
+  .perm-bar-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); min-width: 50px; }
+  .perm-bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 1px; }
+  .perm-bar-fill { height: 100%; border-radius: 1px; }
+  .perm-bar-val { font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.7); min-width: 32px; }
+
+  /* ── OVERVIEW / CONCLUSION ── */
+  .conclusion {
+    max-width: 800px;
+  }
+  .pull-quote {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--detroit-blue);
+    border-left: 3px solid var(--detroit-teal);
+    padding-left: 1.5rem;
+    margin: 2.5rem 0;
+    line-height: 1.6;
+  }
+
+  /* ── METHODOLOGY ── */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--rule);
+    margin-top: 2.5rem;
+  }
+  .method-card {
+    background: var(--white);
+    padding: 1.8rem;
+  }
+  section:nth-child(even) .method-card { background: var(--light); }
+  .method-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+  .method-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--detroit-blue);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+  .method-desc {
+    font-size: 0.78rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--detroit-blue);
+    padding: 3rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+  }
+  .footer-left span { color: var(--detroit-teal); }
+  .footer-right {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.3);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 4rem 2rem; }
+    .cover { padding: 3rem 2rem; }
+    .cover-grid, .why-grid, .charts-grid, .findings-grid,
+    .permanence, .method-grid, .timeofday-grid { grid-template-columns: 1fr; }
+    .data-overview-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .footer-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-grid">
+    <div>
+      <p class="cover-eyebrow">City of Detroit — Planning & Development Department</p>
+      <h1 class="cover-title">Spirit<br><span>Plaza</span></h1>
+      <p class="cover-subtitle">A Public Space Pilot<br>Data Collection Report</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item"><strong>Researcher:</strong> Malka Williams</div>
+        <div class="cover-meta-item"><strong>Period:</strong> Summer 2017 – Summer 2018</div>
+        <div class="cover-meta-item"><strong>Location:</strong> Woodward Ave. between Jefferson Ave. & Larned St., Detroit, MI</div>
+        <div class="cover-meta-item"><strong>Method:</strong> Intercept Surveys & Pedestrian Counts</div>
+      </div>
+    </div>
+    <div class="cover-stats">
+      <div class="cover-stat">
+        <div class="cover-stat-num">248</div>
+        <div class="cover-stat-label">Total Survey Participants</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">114</div>
+        <div class="cover-stat-label">Pre-Activation Surveys</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">134</div>
+        <div class="cover-stat-label">Post-Activation Surveys</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">81%</div>
+        <div class="cover-stat-label">Respondents Wanted Plaza Made Permanent</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#why">Why Close the Road</a>
+  <a href="#data">Data Overview</a>
+  <a href="#demographics">Demographics</a>
+  <a href="#activity">Activity Patterns</a>
+  <a href="#permanence">Permanence</a>
+  <a href="#findings">Key Findings</a>
+</nav>
+
+<!-- WHY CLOSE THE ROAD -->
+<section id="why">
+  <p class="section-tag">Context</p>
+  <h2 class="section-title">Why Close the Road for a Plaza?</h2>
+  <div class="section-body">
+    <p>The space in front of the Spirit of Detroit Statue has long been a gathering place for Detroiters — to celebrate victories, protest injustices, and come together as one community. The activation of this space sought to provide a permanent civic space that Detroiters could claim as their own.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card" data-num="1">
+      <div class="why-card-title">Community & Cultural Value</div>
+      The closure created a dedicated civic space rooted in Detroit's cultural identity — building on the Spirit of Detroit Statue's role as a symbol of community gathering, protest, and celebration.
+    </div>
+    <div class="why-card" data-num="2">
+      <div class="why-card-title">Safety & Mobility</div>
+      By redirecting traffic from Woodward to Larned Street, the project reduced potential vehicle-pedestrian conflicts and crashes, improving safety and mobility for all users navigating Downtown and the Riverfront.
+    </div>
+  </div>
+</section>
+
+<!-- DATA OVERVIEW -->
+<section id="data">
+  <p class="section-tag">Survey Methodology</p>
+  <h2 class="section-title">Data Before & After the Closure</h2>
+  <div class="section-body">
+    <p>The City of Detroit Planning Department conducted intercept surveys and pedestrian counts in two phases — before and after the plaza's activation — to measure the impact of the road closure on public space use. Data was collected over multiple days in May 2017 (pre-activation) and July 2017 (post-activation).</p>
+  </div>
+
+  <div class="data-overview-grid">
+    <div class="data-card">
+      <div class="data-card-num">248</div>
+      <div class="data-card-label">Total Participants<br>Across Both Phases</div>
+    </div>
+    <div class="data-card">
+      <div class="data-card-num teal">114</div>
+      <div class="data-card-label">Pre-Activation<br>May 2017 — 3 Days</div>
+    </div>
+    <div class="data-card">
+      <div class="data-card-num gold">134</div>
+      <div class="data-card-label">Post-Activation<br>July 2017 — 3 Days</div>
+    </div>
+  </div>
+
+  <div class="method-grid">
+    <div class="method-card">
+      <div class="method-icon">📋</div>
+      <div class="method-name">Intercept Surveys</div>
+      <div class="method-desc">Surveyed passersby on demographics, purpose of visit, time spent, and preferences for future programming.</div>
+    </div>
+    <div class="method-card">
+      <div class="method-icon">🚶</div>
+      <div class="method-name">Pedestrian Counts</div>
+      <div class="method-desc">Counted foot traffic by time of day — morning, lunch, afternoon, and Saturday — to understand usage patterns.</div>
+    </div>
+    <div class="method-card">
+      <div class="method-icon">🗺️</div>
+      <div class="method-name">Activity Mapping</div>
+      <div class="method-desc">Mapped the spatial distribution and behaviors of plaza users across four quadrants of the site.</div>
+    </div>
+    <div class="method-card">
+      <div class="method-icon">📊</div>
+      <div class="method-name">Posture Coding</div>
+      <div class="method-desc">Used a standardized posture coding system (S, PH, SM, FT, etc.) to categorize observed behaviors.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOGRAPHICS -->
+<section id="demographics">
+  <p class="section-tag">Who Was There</p>
+  <h2 class="section-title">Respondent Demographics</h2>
+  <div class="section-body">
+    <p>Surveys captured gender, age, race, residency, and employment status to understand whose needs the plaza was serving — and how that shifted after activation.</p>
+  </div>
+
+  <div class="charts-grid">
+
+    <!-- GENDER -->
+    <div class="chart-section">
+      <div class="chart-title">Gender of Respondents</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Male</div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:3px;">
+            <div class="bar-track"><div class="bar-fill post" style="width:47%"><span class="bar-val">47%</span></div></div>
+            <div class="bar-track"><div class="bar-fill pre" style="width:44%"><span class="bar-val">44%</span></div></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Female</div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:3px;">
+            <div class="bar-track"><div class="bar-fill post" style="width:50%"><span class="bar-val">50%</span></div></div>
+            <div class="bar-track"><div class="bar-fill pre" style="width:52%"><span class="bar-val">52%</span></div></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Gender Not Previously Described</div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:3px;">
+            <div class="bar-track"><div class="bar-fill post" style="width:3%"><span class="bar-val">3%</span></div></div>
+            <div class="bar-track"><div class="bar-fill pre" style="width:4%"><span class="bar-val">4%</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend" style="margin-top:1.2rem">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--post)"></div>Post-Activation</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--pre)"></div>Pre-Activation</div>
+      </div>
+    </div>
+
+    <!-- RESIDENCY -->
+    <div class="chart-section">
+      <div class="chart-title">Residency of Respondents</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Residents</div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:3px;">
+            <div class="bar-track"><div class="bar-fill post" style="width:45%"><span class="bar-val">45%</span></div></div>
+            <div class="bar-track"><div class="bar-fill pre" style="width:30%"><span class="bar-val">30%</span></div></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Non-Residents</div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:3px;">
+            <div class="bar-track"><div class="bar-fill post" style="width:55%"><span class="bar-val">55%</span></div></div>
+            <div class="bar-track"><div class="bar-fill pre" style="width:60%"><span class="bar-val">60%</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend" style="margin-top:1.2rem">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--post)"></div>Post-Activation</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--pre)"></div>Pre-Activation</div>
+      </div>
+    </div>
+
+    <!-- AGE -->
+    <div class="chart-section">
+      <div class="chart-title">Age of Respondents</div>
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label">18 – 24</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:12%"><span class="bar-val">12%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:8%"><span class="bar-val">8%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label">25 – 34</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:28%"><span class="bar-val">28%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:25%"><span class="bar-val">25%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label">35 – 44</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:22%"><span class="bar-val">22%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:18%"><span class="bar-val">18%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label">45 – 54</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:18%"><span class="bar-val">18%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:22%"><span class="bar-val">22%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label">55 – 64</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:14%"><span class="bar-val">14%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:18%"><span class="bar-val">18%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label">65 and Above</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:6%"><span class="bar-val">6%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:9%"><span class="bar-val">9%</span></div></div></div></div>
+      </div>
+      <div class="legend" style="margin-top:1.2rem">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--post)"></div>Post-Activation</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--pre)"></div>Pre-Activation</div>
+      </div>
+    </div>
+
+    <!-- REASON FOR VISIT -->
+    <div class="chart-section">
+      <div class="chart-title">Reason for Being in the Plaza</div>
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label" style="min-width:160px">Passing Through</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:22%"><span class="bar-val">22%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:28%"><span class="bar-val">28%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label" style="min-width:160px">On Way to Riverfront</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:18%"><span class="bar-val">18%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:14%"><span class="bar-val">14%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label" style="min-width:160px">Business/Meeting Nearby</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:20%"><span class="bar-val">20%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:22%"><span class="bar-val">22%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label" style="min-width:160px">Work at Downtown Bldg</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:16%"><span class="bar-val">16%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:20%"><span class="bar-val">20%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label" style="min-width:160px">Work at Fifth Third</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:12%"><span class="bar-val">12%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:10%"><span class="bar-val">10%</span></div></div></div></div>
+        <div class="bar-row"><div class="bar-label" style="min-width:160px">Work at CAYMAC</div><div style="flex:1;display:flex;flex-direction:column;gap:3px;"><div class="bar-track"><div class="bar-fill post" style="width:12%"><span class="bar-val">12%</span></div></div><div class="bar-track"><div class="bar-fill pre" style="width:6%"><span class="bar-val">6%</span></div></div></div></div>
+      </div>
+      <div class="legend" style="margin-top:1.2rem">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--post)"></div>Post-Activation</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--pre)"></div>Pre-Activation</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACTIVITY PATTERNS -->
+<section id="activity">
+  <p class="section-tag">Pedestrian Counts</p>
+  <h2 class="section-title">Activity Patterns by Time of Day</h2>
+  <div class="section-body">
+    <p>Pedestrian counts and activity mapping were conducted across multiple time windows to understand how plaza use varied throughout the day and week. The post-activation Saturday count showed a dramatic increase in foot traffic.</p>
+  </div>
+
+  <!-- Saturday count callout -->
+  <div style="margin: 2.5rem 0;">
+    <div class="chart-title">Saturday Snapshot — Pedestrian Count</div>
+    <div class="ped-chart">
+      <div class="ped-bar-wrap">
+        <div class="ped-bar" style="height:120px; background:var(--post);">
+          <span style="color:var(--post)">~220</span>
+        </div>
+        <div class="ped-bar-label">Post-Activation</div>
+      </div>
+      <div class="ped-bar-wrap">
+        <div class="ped-bar" style="height:70px; background:var(--pre);">
+          <span style="color:var(--pre)">~130</span>
+        </div>
+        <div class="ped-bar-label">Pre-Activation</div>
+      </div>
+    </div>
+    <div class="legend" style="margin-top:0.8rem">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--post)"></div>Post-Activation Saturday</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--pre)"></div>Pre-Activation Saturday</div>
+    </div>
+  </div>
+
+  <div class="timeofday-grid">
+    <div class="tod-card">
+      <div class="tod-title">Morning Hours</div>
+      <div class="tod-time">Approx. 8am – 11am</div>
+      <div class="tod-range">
+        <div class="tod-stat"><div class="tod-stat-num" style="color:var(--detroit-teal)">55</div><div class="tod-stat-label">High</div></div>
+        <div class="tod-stat"><div class="tod-stat-num">25</div><div class="tod-stat-label">Average</div></div>
+        <div class="tod-stat"><div class="tod-stat-num" style="color:var(--mid)">12</div><div class="tod-stat-label">Low</div></div>
+      </div>
+      <div class="tod-insight">Most visitors were sitting or taking photos — waiting for transit, court appointments, or taking a break from nearby offices.</div>
+    </div>
+    <div class="tod-card">
+      <div class="tod-title">Weekday Lunch</div>
+      <div class="tod-time">11am – 2pm</div>
+      <div class="tod-range">
+        <div class="tod-stat"><div class="tod-stat-num" style="color:var(--detroit-teal)">101</div><div class="tod-stat-label">High</div></div>
+        <div class="tod-stat"><div class="tod-stat-num">54</div><div class="tod-stat-label">Average</div></div>
+        <div class="tod-stat"><div class="tod-stat-num" style="color:var(--mid)">27</div><div class="tod-stat-label">Low</div></div>
+      </div>
+      <div class="tod-insight">Peak usage period. Most visitors were waiting for food trucks or eating — drawn from surrounding office buildings and downtown businesses.</div>
+    </div>
+    <div class="tod-card">
+      <div class="tod-title">Weekday Afternoon</div>
+      <div class="tod-time">2pm – 5pm</div>
+      <div class="tod-range">
+        <div class="tod-stat"><div class="tod-stat-num" style="color:var(--detroit-teal)">69</div><div class="tod-stat-label">High</div></div>
+        <div class="tod-stat"><div class="tod-stat-num">42</div><div class="tod-stat-label">Average</div></div>
+        <div class="tod-stat"><div class="tod-stat-num" style="color:var(--mid)">23</div><div class="tod-stat-label">Low</div></div>
+      </div>
+      <div class="tod-insight">Evening commuters resting before heading home. Activities included sitting, conversing, and watching events near the Spirit of Detroit Statue.</div>
+    </div>
+  </div>
+
+  <!-- Programming preference -->
+  <div class="charts-grid" style="margin-top:3rem">
+    <div class="chart-section">
+      <div class="chart-title">Preferred Programming Times</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Weekday Evening</div>
+          <div class="bar-track"><div class="bar-fill post" style="width:72%"><span class="bar-val">72%</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Weekend</div>
+          <div class="bar-track"><div class="bar-fill" style="width:60%; background:var(--gold)"><span class="bar-val">60%</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Morning</div>
+          <div class="bar-track"><div class="bar-fill pre" style="width:20%"><span class="bar-val">20%</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-section">
+      <div class="chart-title">Employment Status of Respondents</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Employed in City</div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:3px;">
+            <div class="bar-track"><div class="bar-fill post" style="width:55%"><span class="bar-val">55%</span></div></div>
+            <div class="bar-track"><div class="bar-fill pre" style="width:48%"><span class="bar-val">48%</span></div></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Not Employed in City</div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:3px;">
+            <div class="bar-track"><div class="bar-fill post" style="width:45%"><span class="bar-val">45%</span></div></div>
+            <div class="bar-track"><div class="bar-fill pre" style="width:52%"><span class="bar-val">52%</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend" style="margin-top:1.2rem">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--post)"></div>Post-Activation</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--pre)"></div>Pre-Activation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERMANENCE -->
+<div class="permanence" id="permanence">
+  <div class="perm-left">
+    <span class="perm-big">81%</span>
+    <div class="perm-label">of respondents said Spirit Plaza should be made permanent</div>
+  </div>
+  <div class="perm-right">
+    <div class="perm-question">"Should Spirit Plaza be made a permanent public space?"</div>
+    <div class="perm-mini-bars">
+      <div class="perm-bar-row">
+        <div class="perm-bar-label">Yes</div>
+        <div class="perm-bar-track"><div class="perm-bar-fill" style="width:81%; background:var(--detroit-teal); height:100%; border-radius:1px;"></div></div>
+        <div class="perm-bar-val">81%</div>
+      </div>
+      <div class="perm-bar-row">
+        <div class="perm-bar-label">Unsure</div>
+        <div class="perm-bar-track"><div class="perm-bar-fill" style="width:11%; background:var(--gold); height:100%; border-radius:1px;"></div></div>
+        <div class="perm-bar-val">11%</div>
+      </div>
+      <div class="perm-bar-row">
+        <div class="perm-bar-label">No</div>
+        <div class="perm-bar-track"><div class="perm-bar-fill" style="width:8%; background:rgba(255,255,255,0.25); height:100%; border-radius:1px;"></div></div>
+        <div class="perm-bar-val">8%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KEY FINDINGS -->
+<section id="findings">
+  <p class="section-tag">Conclusions</p>
+  <h2 class="section-title">Summer 2018 Data Overview</h2>
+  <div class="section-body conclusion">
+    <p>From intercept surveys and site mapping conducted across the summer of 2018, Spirit Plaza emerged as a genuinely inclusive civic space — drawing residents and non-residents, workers and visitors, across all age groups and throughout the full day.</p>
+    <div class="pull-quote">"Spirit Plaza is a space that bridges communities and helps close the class gap by providing public space that is convenient for all Detroiters to spend time in."</div>
+    <p>Unlike most public spaces in Detroit, Spirit Plaza attracted users from infancy to seniors — activated by its food trucks, seating, public art, and cultural programming. With a new mural of the City of Detroit, children engaged with the space in ways rarely seen in downtown public environments.</p>
+  </div>
+
+  <div class="findings-grid">
+    <div class="finding-card">
+      <div class="finding-num">01</div>
+      <div class="finding-title">Foot Traffic Increased Significantly After Activation</div>
+      <div class="finding-text">Saturday pedestrian counts rose dramatically post-activation. Lunch hour peak counts reached 101 people — nearly double the morning low — confirming the plaza as a destination, not just a pass-through.</div>
+    </div>
+    <div class="finding-card dark">
+      <div class="finding-num">02</div>
+      <div class="finding-title">The Plaza Served a Broader, More Diverse Community</div>
+      <div class="finding-text">Post-activation surveys showed an increase in Detroit resident usage alongside non-residents, reflecting the plaza's growing role as a shared civic space rather than one serving a single demographic.</div>
+    </div>
+    <div class="finding-card dark">
+      <div class="finding-num">03</div>
+      <div class="finding-title">Food Trucks Were the Primary Activation Driver at Lunch</div>
+      <div class="finding-text">The most common behavior during peak hours was waiting in line for food trucks or eating. Food programming was the single strongest attractor for sustained plaza use.</div>
+    </div>
+    <div class="finding-card">
+      <div class="finding-num">04</div>
+      <div class="finding-title">Overwhelming Community Support for Permanence</div>
+      <div class="finding-text">81% of post-activation respondents supported making Spirit Plaza a permanent space. Only 8% opposed it — a clear signal of community ownership and satisfaction with the space as redesigned.</div>
+    </div>
+    <div class="finding-card">
+      <div class="finding-num">05</div>
+      <div class="finding-title">Evening & Weekend Programming Most Desired</div>
+      <div class="finding-text">72% of respondents preferred weekday evening programming, with weekend events also highly desired. Morning programming showed the least demand, pointing to where future investment would have the most impact.</div>
+    </div>
+    <div class="finding-card dark">
+      <div class="finding-num">06</div>
+      <div class="finding-title">The Space Bridged Economic & Social Divides</div>
+      <div class="finding-text">Spirit Plaza attracted people from all walks of life — office workers, transit riders, families, seniors, and children. Its design created conditions for cross-community encounter rarely achieved in urban public space.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">Spirit <span>Plaza</span> — Data Collection Report</div>
+  <div class="footer-right">
+    City of Detroit — Planning & Development Department<br>
+    Researcher: Malka Williams &nbsp;·&nbsp; Summer 2017 – 2018<br>
+    Woodward Ave. between Jefferson Ave. & Larned St.
+  </div>
+</footer>
+
+</body>
+</html>
